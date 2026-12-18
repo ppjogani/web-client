@@ -1,4 +1,4 @@
-import { pushBrandClickout, openBrandStorefront } from './brandClickout';
+import { pushBrandClickout, openBrandStorefront, withMelaReferral } from './brandClickout';
 
 describe('pushBrandClickout(params)', () => {
   beforeEach(() => {
@@ -87,7 +87,7 @@ describe('openBrandStorefront(url, trackingParams)', () => {
     window.open = jest.fn();
   });
 
-  it('pushes brand_clickout with destination set from the url, then opens the url in a new tab', () => {
+  it('pushes brand_clickout with the untagged destination, then opens the tagged url in a new tab', () => {
     openBrandStorefront('https://brand.example.com/product', { brandName: 'Nicobar' });
 
     expect(window.dataLayer[0]).toMatchObject({
@@ -96,7 +96,7 @@ describe('openBrandStorefront(url, trackingParams)', () => {
       destination: 'https://brand.example.com/product',
     });
     expect(window.open).toHaveBeenCalledWith(
-      'https://brand.example.com/product',
+      'https://brand.example.com/product?utm_source=mela&utm_medium=referral&utm_campaign=shopatmela',
       '_blank',
       'noopener,noreferrer'
     );
@@ -105,5 +105,30 @@ describe('openBrandStorefront(url, trackingParams)', () => {
   it('does not throw when trackingParams is null (e.g. RedirectTrustSheet state not yet set)', () => {
     expect(() => openBrandStorefront('https://brand.example.com/product', null)).not.toThrow();
     expect(window.open).toHaveBeenCalled();
+  });
+});
+
+describe('withMelaReferral(url)', () => {
+  it('adds the tags and keeps existing query params and the hash', () => {
+    expect(withMelaReferral('https://brand.example.com/products/saree?variant=42#reviews')).toBe(
+      'https://brand.example.com/products/saree?variant=42&utm_source=mela&utm_medium=referral&utm_campaign=shopatmela#reviews'
+    );
+  });
+
+  it("keeps a brand's own tags", () => {
+    const tagged = new URL(withMelaReferral('https://brand.example.com/p?utm_source=insta'));
+    expect(tagged.searchParams.get('utm_source')).toBe('insta');
+    expect(tagged.searchParams.get('utm_medium')).toBe('referral');
+  });
+
+  it('does not tag twice', () => {
+    const once = withMelaReferral('https://brand.example.com/p');
+    expect(withMelaReferral(once)).toBe(once);
+  });
+
+  it('returns anything it cannot tag unchanged', () => {
+    ['', null, undefined, 'not a url', '/relative/path', 'mailto:hi@brand.example.com'].forEach(
+      url => expect(withMelaReferral(url)).toBe(url)
+    );
   });
 });

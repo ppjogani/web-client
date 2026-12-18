@@ -22,6 +22,7 @@ import EstimatedCustomerBreakdownMaybe from '../EstimatedCustomerBreakdownMaybe'
 
 import FetchLineItemsError from '../FetchLineItemsError/FetchLineItemsError.js';
 
+import { withMelaReferral } from '../../../util/analytics/brandClickout';
 import css from './ProductOrderForm.module.css';
 
 // Browsers can't render huge number of select options.
@@ -295,7 +296,7 @@ const renderForm = formRenderProps => {
             onClick={() =>
               onShopNow
                 ? onShopNow(productUrl)
-                : window.open(productUrl, '_blank', 'noopener,noreferrer')
+                : window.open(withMelaReferral(productUrl), '_blank', 'noopener,noreferrer')
             }
           >
             <FormattedMessage id="ProductOrderForm.ctaButtonViewOnBrand" values={{ brand }} />

@@ -795,7 +795,7 @@ describe('OrderPanel', () => {
       });
 
       expect(global.window.open).toHaveBeenCalledWith(
-        'https://testbrand.com/product/456',
+        'https://testbrand.com/product/456?utm_source=mela&utm_medium=referral&utm_campaign=shopatmela',
         '_blank',
         'noopener,noreferrer'
       );

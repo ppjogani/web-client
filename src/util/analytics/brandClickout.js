@@ -56,6 +56,36 @@ export const pushBrandClickout = (params = {}) => {
   });
 };
 
+// Campaign tags added to every link to a brand's store. The links open with `noreferrer`, so
+// without them the brand's analytics count Mela's shoppers (and AI agents following Mela's links)
+// as direct traffic.
+export const MELA_REFERRAL_PARAMS = {
+  utm_source: 'mela',
+  utm_medium: 'referral',
+  utm_campaign: 'shopatmela',
+};
+
+/**
+ * Adds Mela's campaign tags to a brand store URL. Tags already on the URL are kept, and a URL
+ * that can't be parsed (or isn't http/https) is returned unchanged.
+ *
+ * @param {string} url
+ * @returns {string}
+ */
+export const withMelaReferral = url => {
+  if (typeof url !== 'string' || !url) return url;
+  try {
+    const parsed = new URL(url);
+    if (!/^https?:$/.test(parsed.protocol)) return url;
+    Object.entries(MELA_REFERRAL_PARAMS).forEach(([key, value]) => {
+      if (!parsed.searchParams.has(key)) parsed.searchParams.set(key, value);
+    });
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+};
+
 /**
  * Fires brand_clickout, then opens the brand's Shopify store in a new tab.
  * Note: window.open(url, '_blank', ...) does not unload the Mela tab, so the
@@ -63,12 +93,13 @@ export const pushBrandClickout = (params = {}) => {
  * navigation would be — see PRD §5c. Still pushed before window.open as
  * defensive ordering.
  *
- * @param {string} url - destination Shopify URL
+ * @param {string} url - destination Shopify URL, untagged; the event's `destination` keeps it
+ *   untagged so reports stay comparable, and the opened link gets withMelaReferral's tags
  * @param {object} trackingParams - see pushBrandClickout params (destination is set from `url`)
  */
 export const openBrandStorefront = (url, trackingParams = {}) => {
   pushBrandClickout({ ...trackingParams, destination: url });
   if (typeof window !== 'undefined') {
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(withMelaReferral(url), '_blank', 'noopener,noreferrer');
   }
 };
