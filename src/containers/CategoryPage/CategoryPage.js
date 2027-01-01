@@ -73,7 +73,7 @@ const buildCategoryGridItems = (mergedListings, brandTiles) => {
 // Manually maintained "content last reviewed" date for all entries below — bump by
 // hand only when this copy actually changes. Not derived from listing data: an
 // auto-computed date would be a freshness-spam pattern AI answer engines discount.
-export const CATEGORY_CONTENT_LAST_UPDATED = '2026-10-07';
+export const CATEGORY_CONTENT_LAST_UPDATED = '2027-01-01';
 
 export const CATEGORY_CONTENT = {
   'Baby-Kids': {
@@ -140,12 +140,18 @@ export const CATEGORY_CONTENT = {
     faqAnswer:
       'Mela sells handloom sarees, hand block-printed kurtas, Nehru jackets, embroidered juttis, and contemporary clothing from independent Indian designers. Pieces range from everyday wear to festive and wedding-season outfits, made by weavers, printers, and embroiderers in India today.',
   },
+  // Home-Kitchen has no dedicated brand since Kaunteya, its only home_and_kitchen
+  // brand, was delisted on 2026-12-17 (DELISTED_BRAND_SLUGS in configBrands.js).
+  // The page can still show home pieces from brands mapped to other categories, so
+  // the copy names only items seen in the live category (see SUBCATEGORY_DESCRIPTIONS)
+  // and says dedicated home brands are still being onboarded. Switch to the
+  // Food-Gourmet "not yet" framing if the category ever shows no listings.
   'Home-Kitchen': {
     description:
-      'Home & Kitchen on Mela features handwoven dhurries, brass serveware, hand block-printed cushion covers, table linen, and teak furniture from independent Indian brands. Weavers, metalworkers, printers, and woodworkers across India make these pieces today for contemporary homes, pairing handmade techniques with modern shapes for living rooms, dining tables, and kitchens.',
-    faqQuestion: "Are Mela's home décor and kitchen products handmade in India?",
+      'Home & Kitchen on Mela gathers home pieces from the Indian brands it features, including ceramic and glass vases, brass accents, candle holders, bone china tableware and tea sets, iron and glass lanterns, and woven storage baskets. Most of these come from design-led lifestyle labels rather than dedicated homeware makers, and Mela is onboarding more Indian home and kitchen brands, so the range will grow as they join.',
+    faqQuestion: 'What home and kitchen products can I find on Mela?',
     faqAnswer:
-      "Much of Mela's Home & Kitchen range is handmade in India, including handwoven dhurries, brass serveware, and hand block-printed cushion covers and table linen. The category also includes teak furniture and kitchen essentials from independent Indian brands.",
+      "Mela's Home & Kitchen category shows home pieces from the Indian brands it features, such as ceramic and glass vases, brass accents, bone china tableware, tea sets, lanterns, and storage baskets. Mela is still onboarding dedicated Indian home and kitchen brands, so the range is small for now and will grow.",
   },
   'Beauty-Wellness': {
     description:
@@ -187,7 +193,7 @@ export const CATEGORY_CONTENT = {
       'Food & Gourmet is a category Mela is building out for pantry staples from small-batch Indian food producers — think single-origin chai blends, stone-ground spice mixes, mango pickles, and Indian coffee, sourced from specific Indian regions. Mela is currently onboarding food and gourmet brands for this category, so check back as new producers join.',
     faqQuestion: 'Does Mela sell Indian food and pantry staples like chai, spices, and pickles?',
     faqAnswer:
-      "Not yet — Mela is onboarding small-batch Indian food producers for chai, spice mixes, pickles, and coffee, so this category doesn't have live listings today. In the meantime, explore Mela's live categories like Fashion, Home & Kitchen, and Beauty & Wellness.",
+      "Not yet — Mela is onboarding small-batch Indian food producers for chai, spice mixes, pickles, and coffee, so this category doesn't have live listings today. In the meantime, explore Mela's live categories like Fashion, Baby & Kids, and Beauty & Wellness.",
   },
   // Not currently populated — see LEVEL1_TO_BRAND_CATEGORY in CategoryPage.duck.js,
   // which has no brand-category mapping for Food-Gourmet or Art-Craft. Copy below is
@@ -201,10 +207,10 @@ export const CATEGORY_CONTENT = {
   },
   root: {
     description:
-      'Mela is a marketplace for independent Indian brands. Its live categories cover baby and kids products, handloom and contemporary fashion, handmade home décor and kitchenware, Ayurvedic beauty and wellness, and jewelry and accessories, all made in India today by designers, artisans, and makers. Mela is also building out Food & Gourmet and Art & Craft categories as new producers and artists join.',
+      'Mela is a marketplace for independent Indian brands. Its live categories cover baby and kids products, handloom and contemporary fashion, Ayurvedic beauty and wellness, jewelry and accessories, and a small but growing home and kitchen range, all made in India today by designers, artisans, and makers. Mela is also building out Food & Gourmet and Art & Craft categories as new producers and artists join.',
     faqQuestion: 'What can I buy on Mela?',
     faqAnswer:
-      'Mela sells products made in India by independent Indian brands. Live categories include baby and kids clothing and gear, fashion, home and kitchen, beauty and wellness, and jewelry and accessories — with Food & Gourmet and Art & Craft coming soon as Mela onboards more brands.',
+      'Mela sells products made in India by independent Indian brands. Live categories include baby and kids clothing and gear, fashion, beauty and wellness, jewelry and accessories, and a smaller home and kitchen range — with Food & Gourmet and Art & Craft coming soon as Mela onboards more brands.',
   },
 };
 
